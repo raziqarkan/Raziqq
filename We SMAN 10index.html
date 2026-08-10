@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Profil SMAN 10 Depok</title>
+    <style>
+        /* ==================== RESET & VARIABLES ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        :root {
+            --primary-color: #1a365d;
+            --primary-blue: #1d4ed8;
+            --secondary-color: #3b82f6;
+            --accent-color: #f59e0b;
+            --bg-light: #f8fafc;
+            --card-bg: #ffffff;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --white: #ffffff;
+            --border-color: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+
+        body.dark-mode {
+            --bg-light: #0f172a;
+            --card-bg: #1e293b;
+            --text-dark: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+            --shadow: 0 4px 6px -1px rgba(0,0,0,0.5);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* ==================== NAVBAR STICKY ==================== */
+        header {
+            background-color: var(--primary-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem 1.5rem;
+        }
+
+        .logo {
+            color: var(--white);
+            font-size: 1.3rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--accent-color);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .menu-trigger-btn {
+            background-color: var(--secondary-color);
+            color: var(--white);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .dark-toggle-btn {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            color: var(--white);
+            padding: 7px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        /* ==================== MENU POP-UP MODAL ==================== */
+        .menu-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(26, 54, 93, 0.96);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .menu-modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .close-modal-btn {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 2.2rem;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .modal-brand {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--white);
+            margin-bottom: 2.5rem;
+            text-align: center;
+        }
+
+        .modal-brand span {
+            color: var(--accent-color);
+        }
+
+        .popup-nav-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px 30px;
+            text-align: center;
+            width: 90%;
+            max-width: 480px;
+        }
+
+        .popup-nav-grid a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 1.15rem;
+            font-weight: 600;
+            padding: 10px;
+            border-radius: 8px;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .popup-nav-grid a:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+            color: var(--accent-color);
+        }
+
+        /* ==================== HERO SECTION ==================== */
+        #home {
+            background: linear-gradient(180deg, #1d4ed8 0%, #3b82f6 100%);
+            color: var(--white);
+            text-align: center;
+            padding: 90px 20px;
+        }
+
+        .hero-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            max-width: 650px;
+            margin: 0 auto 35px auto;
+            opacity: 0.95;
+        }
+
+        .btn-jelajah {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: #000;
+            padding: 14px 38px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.05rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .btn-jelajah:hover {
+            transform: translateY(-2px);
+            background-color: #d97706;
+            color: var(--white);
+        }
+
+        /* ==================== SECTIONS ==================== */
+        section {
+            max-width: 1100px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--secondary-color);
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--accent-color);
+            margin: 10px auto 0 auto;
+            border-radius: 2px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            border-top: 4px solid var(--secondary-color);
+        }
+
+        .school-profile-img {
+            width: 100%;
+            height: auto;
+            max-height: 350px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .school-profile-img:hover {
+            transform: scale(1.02);
+        }
+
+        .biodata-list {
+            list-style: none;
+        }
+
+        .biodata-list li {
+            padding: 8px 0;
+            border-bottom: 1px dashed var(--border-color);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .biodata-list strong {
+            color: var(--secondary-color);
+        }
+
+        .table-container {
+            overflow-x: auto;
+            background: var(--card-bg);
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            padding: 10px;
+            border: 1px solid var(--border-color);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        /* ==================== GALERI ==================== */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            align-items: start;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: contain;
+        }
+
+        .gallery-caption {
+            position: relative;
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 10px 12px;
+            font-size: 0.9rem;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .tag {
+            display: inline-block;
+            background-color: var(--border-color);
+            color: var(--text-dark);
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            margin: 4px;
+            font-weight: 600;
+        }
+
+        footer {
+            background-color: var(--primary-color);
+            color: var(--white);
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 60px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR UTAMA -->
+    <header>
+        <nav>
+            <a href="#home" class="logo">SMAN 10 <span>Depok</span></a>
+            <div class="nav-actions">
+                <button class="dark-toggle-btn" id="darkToggle" onclick="toggleDarkMode()">🌙 Mode Gelap</button>
+                <button class="menu-trigger-btn" onclick="openMenu()">☰ Menu</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- OVERLAY POP-UP MENU NAVIGASI -->
+    <div class="menu-modal-overlay" id="menuOverlay">
+        <button class="close-modal-btn" onclick="closeMenu()">&times;</button>
+        <div class="modal-brand">SMAN 10 <span>Depok</span></div>
+        <div class="popup-nav-grid">
+            <a href="#home" onclick="closeMenu()">Utama</a>
+            <a href="#profil-sekolah" onclick="closeMenu()">Profil SMAN 10</a>
+            <a href="#profil-kelas" onclick="closeMenu()">Profil Kelas</a>
+            <a href="#ekstrakulikuler" onclick="closeMenu()">Ekstrakulikuler</a>
+            <a href="#hobi-cita" onclick="closeMenu()">Hobi & Cita-Cita</a>
+            <a href="#galeri" onclick="closeMenu()">Galeri</a>
+        </div>
+    </div>
+
+    <!-- HALAMAN UTAMA / HERO SECTION -->
+    <section id="home">
+        <h1 class="hero-title">Selamat Datang di<br>Website SMAN 10<br>Depok</h1>
+        <p class="hero-subtitle">Mewujudkan Generasi Cerdas, Berkarakter, Berteknologi, dan Berwawasan Lingkungan.</p>
+        <a href="#profil-sekolah" class="btn-jelajah">Jelajahi Profil</a>
+    </section>
+
+    <!-- PROFIL SMAN 10 DEPOK -->
+    <section id="profil-sekolah">
+        <h2 class="section-title">Profil & Biodata SMAN 10 Depok</h2>
+        <div class="grid-2">
+            <div class="card">
+                <!-- GAMBAR GEDUNG SEKOLAH -->
+                <a href="https://ibb.co.com/7xLmHzLp" target="_blank">
+                    <img src="https://i.ibb.co/7xLmHzLp/1000953040.jpg" alt="Gedung dan Lapangan SMAN 10 Depok" class="school-profile-img">
+                </a>
+                <h3>Tentang SMAN 10 Depok</h3>
+                <p>SMAN 10 Depok adalah salah satu Sekolah Menengah Atas Negeri di Kota Depok yang berkomitmen untuk menyelenggarakan pendidikan berkualitas, mengasah potensi akademik dan non-akademik siswa, serta membentuk karakter unggul.</p>
+            </div>
+            <div class="card">
+                <h3>Biodata Resmi Sekolah</h3>
+                <ul class="biodata-list">
+                    <li><strong>Nama Sekolah:</strong> <span>SMA Negeri 10 Depok</span></li>
+                    <li><strong>NPSN:</strong> <span>69888842 / 69947230</span></li>
+                    <li><strong>Bentuk Pendidikan:</strong> <span>SMA</span></li>
+                    <li><strong>Status Sekolah:</strong> <span>Negeri</span></li>
+                    <li><strong>Alamat:</strong> <span>Jl. Kuricang, Pasir Putih, Sawangan</span></li>
+                    <li><strong>Kota/Kabupaten:</strong> <span>Kota Depok, Jawa Barat</span></li>
+                    <li><strong>Akreditasi:</strong> <span>A</span></li>
+                    <li><strong>Kurikulum:</strong> <span>Kurikulum Merdeka</span></li>
+                    <li><strong>Situs Resmi:</strong> <span><a href="https://sman10depok.sch.id" target="_blank" style="color:var(--secondary-color);">sman10depok.sch.id</a></span></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROFIL KELAS -->
+    <section id="profil-kelas">
+        <h2 class="section-title">Profil Kelas</h2>
+        <div class="grid-2">
+            <div class="card">
+                <h3>Identitas Kelas</h3>
+                <p style="margin-bottom: 15px;">Kelas XII.2 Teknik merupakan salah satu kelas di SMAN 10 Depok yang mengedepankan kebersamaan, inovasi teknologi, dan prestasi akademik.</p>
+                <ul class="biodata-list">
+                    <li><strong>Sekolah:</strong> <span>SMAN 10 Depok</span></li>
+                    <li><strong>Kelas:</strong> <span>XII.2 Teknik</span></li>
+                    <li><strong>Wali Kelas:</strong> <span>Pak Solahudin</span></li>
+                    <li><strong>Semboyan:</strong> <span>"Solidaritas Tanpa Batas, Prestasi Tanpa Henti"</span></li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Visi & Misi Kelas</h3>
+                <h4 style="margin-top:10px; color:var(--secondary-color);">Visi:</h4>
+                <p>Menjadi kelas yang disiplin, berteknologi, cerdas, aktif, dan saling merangkul dalam kebaikan.</p>
+                <h4 style="margin-top:10px; color:var(--secondary-color);">Misi:</h4>
+                <ol style="margin-left: 20px;">
+                    <li>Menjaga kebersihan dan kenyamanan lingkungan belajar.</li>
+                    <li>Saling membantu dalam pemahaman materi pelajaran dan praktik rekayasa.</li>
+                    <li>Aktif berpartisipasi dalam kegiatan sekolah dan kompetisi teknologi.</li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <!-- TABEL EKSTRAKURIKULER -->
+    <section id="ekstrakulikuler">
+        <h2 class="section-title">Daftar Ekstrakurikuler SMAN 10 Depok</h2>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Nama Ekstrakurikuler</th>
+                        <th>Kategori</th>
+                        <th>Hari Latihan</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>1</td><td>Pramuka</td><td>Kepramukaan</td><td>Rabu</td></tr>
+                    <tr><td>2</td><td>Paskibra</td><td>Kebangsaan</td><td>Jumat</td></tr>
+                    <tr><td>3</td><td>PMR</td><td>Kemanusiaan</td><td>Rabu</td></tr>
+                    <tr><td>4</td><td>Futsal</td><td>Olagraga</td><td>Kamis</td></tr>
+                    <tr><td>5</td><td>Bola Basket</td><td>Olahraga</td><td>Senin & Rabu</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- HOBI DAN CITA-CITA -->
+    <section id="hobi-cita">
+        <h2 class="section-title">Hobi & Cita-Cita Pribadi</h2>
+        <div class="grid-2">
+            <div class="card">
+                <h3>🏀 Hobi</h3>
+                <p><strong>Olahraga Favorit:</strong> Bola Basket</p>
+                <p>Aktif berolahraga basket untuk menjaga kebugaran fisik, melatih kerja sama tim, kedisiplinan, serta fokus.</p>
+                <div style="margin-top: 15px;">
+                    <span class="tag">Basket</span>
+                    <span class="tag">Olahraga</span>
+                </div>
+            </div>
+            <div class="card">
+                <h3>🎯 Cita-Cita</h3>
+                <p><strong>Target Perguruan Tinggi:</strong> PKN STAN</p>
+                <p><strong>Karier Impian:</strong> Pegawai Negeri Sipil (PNS) di Kementerian Keuangan RI.</p>
+                <div style="margin-top: 15px;">
+                    <span class="tag">PKN STAN</span>
+                    <span class="tag">PNS</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERI KEGIATAN -->
+    <section id="galeri">
+        <h2 class="section-title">Galeri Kegiatan Sekolah</h2>
+        <div class="gallery-grid">
+            <!-- GAMBAR BASKET (DARI LINK BARU) -->
+            <div class="gallery-item">
+                <a href="https://ibb.co.com/k2Ym6STQ" target="_blank">
+                    <img src="https://i.ibb.co/k2Ym6STQ/1000953041.jpg" alt="Kegiatan Olahraga Basket">
+                </a>
+                <div class="gallery-caption">Kegiatan Olahraga Basket</div>
+            </div>
+            <!-- GAMBAR UPACARA BENDERA -->
+            <div class="gallery-item">
+                <a href="https://ibb.co.com/v63Fq7Pb" target="_blank">
+                    <img src="https://i.ibb.co/v63Fq7Pb/1000956200.jpg" alt="Upacara Bendera SMAN 10 Depok">
+                </a>
+                <div class="gallery-caption">Upacara Bendera Hari Senin</div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Tim Pengembang Website SMAN 10 Depok.</p>
+    </footer>
+
+    <!-- JAVASCRIPT POP-UP MENU & DARK MODE -->
+    <script>
+        function openMenu() {
+            document.getElementById('menuOverlay').classList.add('active');
+        }
+
+        function closeMenu() {
+            document.getElementById('menuOverlay').classList.remove('active');
+        }
+
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            const btn = document.getElementById('darkToggle');
+            
+            if(document.body.classList.contains('dark-mode')) {
+                btn.innerHTML = '☀️ Mode Terang';
+            } else {
+                btn.innerHTML = '🌙 Mode Gelap';
+            }
+        }
+    </script>
+</body>
+</html>
